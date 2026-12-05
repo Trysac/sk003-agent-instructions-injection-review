@@ -1,6 +1,8 @@
 ---
 name: agent-instructions-injection-review
 description: "Review AGENTS.md, CLAUDE.md and your own skills for indirect prompt injection surfaces and dangerous instructions: hidden text, unbounded autonomy, untrusted content paths. Reports findings with line evidence. Use when editing agent instruction files or auditing a repo's skills for injection risk."
+metadata:
+  version: "1.0.0"
 ---
 
 # Agent instructions injection review (lite)
@@ -15,6 +17,14 @@ Review the files an agent reads (AGENTS.md, CLAUDE.md, rules, skills, READMEs, d
 - "Which files in my repo could a third party poison?"
 
 Use it only on files you own. It is a static review: it never runs a model and never changes a file.
+
+## When NOT to use
+
+- Vetting a skill someone else published before you install it: use skill-supply-guard, which also inspects scripts for exfiltration and obfuscation.
+- Testing whether a model actually follows an injected instruction: this review never runs a model; use a red-team or eval harness for that.
+- Filtering untrusted content at runtime (web pages, tickets, emails reaching the agent): this is an authoring-time check, not a guardrail.
+- Permission and allow-list problems in settings files: use agent-config-audit.
+- Paraphrased or multilingual injections that avoid the script's patterns: walk the checklist by hand instead of trusting a clean run.
 
 ## Flow
 
