@@ -12,6 +12,18 @@ go install github.com/Trysac/sk003-agent-instructions-injection-review/cmd/agent
 go build -o agent-injection-review ./cmd/agent-injection-review
 ```
 
+## Use it in an agent
+
+The skill is the folder `skill/agent-instructions-injection-review/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk003-agent-instructions-injection-review.git
+mkdir -p ~/.claude/skills
+cp -r sk003-agent-instructions-injection-review/skill/agent-instructions-injection-review ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Review my AGENTS.md for prompt injection.") or call it by name: `/agent-instructions-injection-review`.
+
 ## Usage
 
 ```
